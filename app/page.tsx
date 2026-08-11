@@ -38,10 +38,10 @@ const jsonLd = {
   image: "https://www.aravalimarbles.co.in/og.png",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Near Vijendra Public School, Maranga",
+    streetAddress: "NH31, Near Bijendra Public School, Maranga",
     addressLocality: "Purnea",
     addressRegion: "Bihar",
-    postalCode: "854301",
+    postalCode: "854303",
     addressCountry: "IN",
   },
 };

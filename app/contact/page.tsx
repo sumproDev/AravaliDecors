@@ -32,14 +32,26 @@ const contactJsonLd = {
   telephone: ["+91-76540-02202", "+91-62039-00400"],
   areaServed: ["Purnea", "Katihar", "Araria", "Kishanganj", "Madhepura", "Bhagalpur"],
   openingHours: "Mo-Sa 10:00-19:00",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Near Vijendra Public School, Maranga",
-    addressLocality: "Purnea",
-    addressRegion: "Bihar",
-    postalCode: "854301",
-    addressCountry: "IN",
-  },
+  address: [
+    {
+      "@type": "PostalAddress",
+      name: "Maranga Branch",
+      streetAddress: "NH31, Near Bijendra Public School, Maranga",
+      addressLocality: "Purnea",
+      addressRegion: "Bihar",
+      postalCode: "854303",
+      addressCountry: "IN",
+    },
+    {
+      "@type": "PostalAddress",
+      name: "DIG Chowk Branch",
+      streetAddress: "25, Near DIG Chowk",
+      addressLocality: "Purnea",
+      addressRegion: "Bihar",
+      postalCode: "854301",
+      addressCountry: "IN",
+    },
+  ],
 };
 
 const faqJsonLd = {
@@ -98,7 +110,8 @@ export default function ContactPage() {
             <h2>Speak With a Surface Specialist</h2>
             <p>Whether you already know the exact material or are still comparing options, a few project details help us guide you more effectively. Share the intended room, approximate area, preferred finish, location and expected timeline.</p>
             <div className="contact-hours contact-hours--highlight"><Clock3 /><div><strong>Business hours / availability</strong><span>Open Monday–Saturday · 10:00 AM–7:00 PM</span></div></div>
-            <div className="contact-hours"><MapPin /><div><strong>Service region</strong><span>Purnea, Katihar, Araria, Kishanganj, Madhepura and Bhagalpur</span></div></div>
+            <div className="contact-hours"><MapPin /><div><strong>Maranga Showroom</strong><span>NH31, Maranga near Bijendra Public School, Purnia, Bihar, pin-854303</span></div></div>
+            <div className="contact-hours"><MapPin /><div><strong>DIG Chowk Showroom</strong><span>25, Near DIG Chowk, Purnia, Bihar, pin-854301</span></div></div>
           </div>
           <div className="enquiry-panel">
             <p className="eyebrow">Useful enquiry details</p>

@@ -46,7 +46,7 @@ export function Footer() {
         <div className="footer-column footer-contact">
           <h3>Contact Us</h3>
           <p>
-            <MapPin /> Maranga near Bijendra Public School, Purnia, Bihar
+            <MapPin /> NH31, Maranga near Bijendra Public School, Purnia, Bihar, pin-854303
           </p>
           <p>
             <MapPin /> 25, Near DIG Chowk, Purnia, Bihar, pin-854301

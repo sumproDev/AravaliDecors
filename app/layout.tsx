@@ -102,10 +102,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Near Vijendra Public School, Maranga",
+      streetAddress: "NH31, Near Bijendra Public School, Maranga",
       addressLocality: "Purnea",
       addressRegion: "Bihar",
-      postalCode: "854301",
+      postalCode: "854303",
       addressCountry: "IN",
     },
     areaServed: ["Purnea", "Purnia", "Katihar", "Araria", "Kishanganj", "Madhepura", "Bhagalpur", "Bihar"],
