@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getPublishedCollectionBySlug, getPublishedCollections } from "@/lib/cms/public";
+import { getProductLocalContent } from "@/lib/seo/product-local-content";
 import { PageHero } from "@/components/shared/PageHero";
 import { PageCTA } from "@/components/shared/PageCTA";
 
@@ -18,14 +19,21 @@ export async function generateMetadata({ params }: ProductCollectionPageProps): 
   if (!collection) {
     return { title: "Product Collection Not Found" };
   }
+  const localContent = getProductLocalContent(collection.slug, collection.title, collection.description);
 
   return {
-    title: collection.title,
-    description: collection.description,
+    title: { absolute: `${localContent.title} | Aravali Marbles` },
+    description: localContent.description,
+    keywords: [
+      ...localContent.keywords,
+      `${collection.shortTitle} Purnea`,
+      `${collection.shortTitle} Purnia`,
+      ...collection.products.slice(0, 6).map((product) => `${product.name} Purnea`),
+    ],
     alternates: { canonical: `/products/${collection.slug}` },
     openGraph: {
-      title: `${collection.title} | Aravali Marbles`,
-      description: collection.description,
+      title: localContent.title,
+      description: localContent.description,
       url: `/products/${collection.slug}`,
       images: [{ url: collection.image, alt: collection.imageAlt }],
     },
@@ -44,13 +52,24 @@ export default async function ProductCollectionPage({ params }: ProductCollectio
   if (!collection || collection.slug === "interior-designing") {
     notFound();
   }
+  const localContent = getProductLocalContent(collection.slug, collection.title, collection.description);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: localContent.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
 
   return (
     <main className="inner-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
-        eyebrow="Product Collection"
-        title={collection.title}
-        intro={collection.intro}
+        eyebrow={`${collection.title} · Purnea, Bihar`}
+        title={localContent.heading}
+        intro={localContent.intro}
         image={collection.image}
         imageAlt={collection.imageAlt}
       />
@@ -84,6 +103,25 @@ export default async function ProductCollectionPage({ params }: ProductCollectio
               </article>
             ))}
           </div>
+          <section className="local-category-guide" aria-labelledby="local-category-guide-title">
+            <div className="page-section-heading">
+              <p className="eyebrow">Local product guide</p>
+              <h2 id="local-category-guide-title">{localContent.guideTitle}</h2>
+            </div>
+            {localContent.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </section>
+          <section className="local-category-faq" aria-labelledby="local-category-faq-title">
+            <div className="page-section-heading">
+              <p className="eyebrow">Common questions</p>
+              <h2 id="local-category-faq-title">{collection.shortTitle} FAQs</h2>
+            </div>
+            {localContent.faqs.map((faq) => (
+              <details key={faq.question}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </section>
         </div>
       </section>
 

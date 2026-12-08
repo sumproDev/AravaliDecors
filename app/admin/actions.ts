@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ZodError } from "zod";
-import { loginAdmin, logoutAdmin, requireAdmin } from "@/lib/admin/auth";
+import { isAdminAuthenticated, loginAdmin, logoutAdmin } from "@/lib/admin/auth";
 import {
   checkboxValue,
   collectionSchema,
@@ -50,8 +50,10 @@ function getErrorMessage(error: unknown) {
 }
 
 async function runAdminAction(message: string, task: () => Promise<void>): Promise<AdminActionState> {
+  if (!(await isAdminAuthenticated())) {
+    return { ok: false, message: "", error: "Your admin session has expired. Sign in again to continue." };
+  }
   try {
-    await requireAdmin();
     await task();
     revalidateCms();
     return { ok: true, message, error: "" };

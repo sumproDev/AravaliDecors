@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import type { AdminActionState } from "@/app/admin/actions";
 
@@ -17,25 +17,18 @@ const initialState: AdminActionState = { ok: false, message: "", error: "" };
 
 export function AdminActionForm({ action, children, className, successReset = false }: AdminActionFormProps) {
   const [state, formAction] = useActionState(action, initialState);
-  const [toast, setToast] = useState<AdminActionState>(initialState);
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (!state.message && !state.error) return;
-    setToast(state);
-    if (state.ok && successReset) {
-      formRef.current?.reset();
-    }
-    const timer = window.setTimeout(() => setToast(initialState), 4200);
-    return () => window.clearTimeout(timer);
+    if (state.ok && successReset) formRef.current?.reset();
   }, [state, successReset]);
 
   return (
     <form ref={formRef} className={className} action={formAction}>
       {children}
-      {toast.message || toast.error ? (
-        <div className={`admin-toast ${toast.ok ? "admin-toast--success" : "admin-toast--error"}`} role="status">
-          {toast.ok ? toast.message : toast.error}
+      {state.message || state.error ? (
+        <div key={`${state.message}-${state.error}`} className={`admin-toast ${state.ok ? "admin-toast--success" : "admin-toast--error"}`} role={state.ok ? "status" : "alert"} aria-live={state.ok ? "polite" : "assertive"}>
+          {state.ok ? state.message : state.error}
         </div>
       ) : null}
     </form>

@@ -33,8 +33,9 @@ export function ImageUrlField({ name, label, defaultValue = "", altInputName = "
       const formData = new FormData();
       formData.append("file", file);
       formData.append("folder", folder);
-      const altInput = document.querySelector<HTMLInputElement>(`[name="${altInputName}"]`);
-      formData.append("alt", altInput?.value || file.name);
+      const form = inputRef.current?.closest("form");
+      const altInput = form?.elements.namedItem(altInputName);
+      formData.append("alt", altInput instanceof HTMLInputElement ? altInput.value || file.name : file.name);
 
       const response = await fetch("/api/admin/upload", { method: "POST", body: formData });
       const result = await response.json();
@@ -68,7 +69,7 @@ export function ImageUrlField({ name, label, defaultValue = "", altInputName = "
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {url ? <img className="image-upload__preview" src={url} alt="" /> : null}
-      {status ? <small className={`image-upload__status image-upload__status--${statusType}`}>{status}</small> : null}
+      {status ? <small className={`admin-toast ${statusType === "success" ? "admin-toast--success" : statusType === "error" ? "admin-toast--error" : "admin-toast--info"}`} role={statusType === "error" ? "alert" : "status"} aria-live={statusType === "error" ? "assertive" : "polite"}>{status}</small> : null}
     </label>
   );
 }

@@ -57,12 +57,12 @@ export async function POST(request: Request) {
       { success: true, message: "Thank you! Your enquiry has been sent successfully." },
       { status: 200 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[API /api/contact] Error processing contact form:", error);
     return NextResponse.json(
       {
         success: false,
-        error: error?.message || "Failed to send enquiry email. Please try again later.",
+        error: error instanceof Error ? error.message : "Failed to send enquiry email. Please try again later.",
       },
       { status: 500 }
     );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { logoutAction } from "@/app/admin/actions";
+import { AdminSubmitButton } from "@/app/admin/components/AdminActionForm";
 
 export function AdminNav() {
   return (
@@ -17,7 +18,7 @@ export function AdminNav() {
         <Link href="/admin/images">Images</Link>
         <Link href="/">View Site</Link>
         <form action={logoutAction}>
-          <button type="submit">Logout</button>
+          <AdminSubmitButton className="admin-nav-logout" pendingText="Logging out...">Logout</AdminSubmitButton>
         </form>
       </nav>
     </header>
