@@ -7,7 +7,16 @@ import { blogPosts } from "@/data/seo-content";
 export const metadata: Metadata = {
   title: "Tiles, Interior Design and Building Material Blog",
   description: "Practical guides on tiles, modular kitchens, sanitaryware, pipes, tanks, adhesives and interior design for Purnea and nearby Bihar.",
-  keywords: ["tiles blog Purnia", "interior design blog Purnia", "modular kitchen guide", "building materials Bihar"],
+  keywords: [
+    "Aravali Marbles Purnia",
+    "अरावली मार्बल्स पूर्णिया",
+    "tiles blog Purnia",
+    "interior design blog Purnia",
+    "modular kitchen guide",
+    "building materials Bihar",
+    "Tiles ki Dukan Purnia",
+    "Purnia Tiles Showroom",
+  ],
   alternates: { canonical: "/blog" },
   openGraph: {
     title: "Aravali Marbles Blog",

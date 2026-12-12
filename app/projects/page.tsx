@@ -9,7 +9,17 @@ import { ProcessSection } from "@/components/home/ProcessSection";
 export const metadata: Metadata = {
   title: "Surface Projects & Design Possibilities",
   description: "Explore marble, granite, tile, wall-panel and flooring project possibilities for living spaces, bathrooms, offices, retail and hospitality interiors.",
-  keywords: ["marble interior projects", "granite flooring projects", "tile installation ideas", "wall panel projects Purnea", "commercial surface projects Bihar"],
+  keywords: [
+    "Aravali Marbles Purnia",
+    "अरावली मार्बल्स पूर्णिया",
+    "marble interior projects",
+    "granite flooring projects",
+    "tile installation ideas",
+    "wall panel projects Purnea",
+    "commercial surface projects Bihar",
+    "Purnia Tiles Showroom",
+    "Purnia Marbles",
+  ],
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Surface Project Ideas by Aravali Marbles",

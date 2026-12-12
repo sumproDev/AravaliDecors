@@ -10,8 +10,11 @@ export const metadata: Metadata = {
   title: "Interior Designing Services",
   description: "Explore interior designing services including modular kitchens, wardrobes, false ceilings, wall panels and TV cabinets.",
   keywords: [
+    "Aravali Marbles Purnia",
+    "अरावली मार्बल्स पूर्णिया",
     "Home Interior",
     "Interior Design",
+    "Interior Design Purnia",
     "interior designing",
     "modular kitchen",
     "wardrobes",
@@ -19,8 +22,11 @@ export const metadata: Metadata = {
     "wall panel",
     "TV cabinets",
     "घर की सजावट",
+    "घर की सजावट पूर्णिया",
     "इंटीरियर डिजाइन",
+    "इंटीरियर डिजाइन पूर्णिया",
     "Ghar ki Sajawat",
+    "Ghar ki Sajawat Purnia",
   ],
   alternates: { canonical: "/services" },
   openGraph: {
