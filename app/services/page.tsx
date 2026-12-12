@@ -9,7 +9,19 @@ import { PageCTA } from "@/components/shared/PageCTA";
 export const metadata: Metadata = {
   title: "Interior Designing Services",
   description: "Explore interior designing services including modular kitchens, wardrobes, false ceilings, wall panels and TV cabinets.",
-  keywords: ["interior designing", "modular kitchen", "wardrobes", "false ceiling", "wall panel", "TV cabinets"],
+  keywords: [
+    "Home Interior",
+    "Interior Design",
+    "interior designing",
+    "modular kitchen",
+    "wardrobes",
+    "false ceiling",
+    "wall panel",
+    "TV cabinets",
+    "घर की सजावट",
+    "इंटीरियर डिजाइन",
+    "Ghar ki Sajawat",
+  ],
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Interior Designing Services",
